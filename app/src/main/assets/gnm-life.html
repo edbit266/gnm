@@ -1,4 +1,749 @@
-iv class="card"><p class="meta-line">По вашему запросу программ не найдено.</p></div>;
+[17.12.2026 00:52] Эд: <!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>ГНМ life — Справочник и диагностика</title>
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 24px);
+      --safe-bottom: env(safe-area-inset-bottom, 16px);
+      --radius: 14px;
+      --transition: 0.2s ease;
+    }
+
+    /* ТЁМНАЯ ТЕМА (по умолчанию) */
+    [data-theme="dark"] {
+      --bg-main: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #273549;
+      --bg-header: rgba(15, 23, 42, 0.94);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border: #334155;
+      --accent: #38bdf8;
+      --accent-text: #0f172a;
+      --endo: #eab308;
+      --paleo: #f97316;
+      --neo: #ef4444;
+      --ecto: #3b82f6;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    /* СВЕТЛАЯ ТЕМА */
+    [data-theme="light"] {
+      --bg-main: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border: #cbd5e1;
+      --accent: #0284c7;
+      --accent-text: #ffffff;
+      --endo: #ca8a04;
+      --paleo: #ea580c;
+      --neo: #dc2626;
+      --ecto: #2563eb;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      transition: background-color var(--transition), color var(--transition);
+      padding-bottom: calc(76px + var(--safe-bottom));
+    }
+
+    /* ШАПКА С БЕЗОПАСНЫМ ОТСТУПОМ ДЛЯ ANDROID */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(12px + var(--safe-top)) 16px 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      z-index: 1010;
+    }
+
+    /* УВЕЛИЧЕННЫЕ КЛИКАБЕЛЬНЫЕ КНОПКИ В ШАПКЕ */
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      transition: transform 0.1s ease, background-color var(--transition);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.93);
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .icon-btn.primary-sync {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: bold;
+    }
+
+    /* КОНТЕЙНЕР И ПОИСК */
+    .container {
+      padding: 16px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 15px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--accent);
+    }
+
+    /* ФИЛЬТРЫ ПО СИСТЕМАМ */
+    .chips {
+      display: flex;
+[17.12.2026 00:52] Эд: gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      padding: 7px 14px;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 13px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* КАРТОЧКИ ПРОГРАММ */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .badge.endo { background: var(--endo); color: #000; }
+    .badge.paleo { background: var(--paleo); }
+    .badge.neo { background: var(--neo); }
+    .badge.ecto { background: var(--ecto); }
+
+    .meta-line {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .phase-block {
+      font-size: 13.5px;
+      line-height: 1.45;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* НИЖНЯЯ НАВИГАЦИЯ */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px calc(8px + var(--safe-bottom)) 6px;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 4px 10px;
+    }
+
+    .nav-item.active {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .nav-icon { font-size: 19px; }
+
+    /* МОДАЛЬНОЕ ОКНО СИНХРОНИЗАЦИИ И ЗАГРУЗКИ */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(0, 0, 0, 0.72);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 460px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .btn-block {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-secondary {
+      background: var(--bg-main);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .section-group {
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-group:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .label-small {
+      font-size: 12px;
+[17.12.2026 00:52] Эд: color: var(--text-secondary);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    textarea.note-area {
+      width: 100%;
+      min-height: 110px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-primary);
+      padding: 12px;
+      font-size: 14px;
+      resize: vertical;
+    }
+
+    .status-toast {
+      position: fixed;
+      top: calc(74px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3000;
+      background: #10b981;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="status-toast"></div>
+
+  <!-- ШАПКА ПРИЛОЖЕНИЯ -->
+  <header>
+    <div class="brand">
+      <div class="brand-title">🧬 ГНМ life</div>
+      <div class="brand-sub" id="dbCounter">Справочник СБП • Загрузка...</div>
+    </div>
+    <div class="header-actions">
+      <!-- КНОПКА ПЕРЕКЛЮЧЕНИЯ ТЕМЫ -->
+      <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Сменить тему" title="Светлая / Тёмная тема">
+        ☀️
+      </button>
+      <!-- РАБОЧАЯ КНОПКА ЗАГРУЗКИ ОБНОВЛЕНИЙ В ВЕРХНЕМ ПРАВОМ УГЛУ -->
+      <button type="button" class="icon-btn primary-sync" id="openSyncBtn" aria-label="Загрузка обновлений" title="Импорт и обновление JSON">
+        📥
+      </button>
+    </div>
+  </header>
+
+  <!-- ОСНОВНОЙ КОНТЕНТ -->
+  <main class="container">
+    <!-- ВКЛАДКА 1: СПРАВОЧНИК -->
+    <section id="tab-directory">
+      <input type="search" id="searchInput" class="search-box" placeholder="Поиск по органу, симптому или конфликту..." />
+      <div class="chips" id="systemChips"></div>
+      <div id="cardsList"></div>
+    </section>
+
+    <!-- ВКЛАДКА 2: КОНСТЕЛЛЯЦИИ -->
+    <section id="tab-constellations" style="display:none;">
+      <div class="card">
+        <h3 class="card-title">🧠 Шизофренические констелляции</h3>
+        <p class="meta-line">Одновременная активность очагов Хамера в обоих полушариях мозга.</p>
+        <div id="constellationsList"></div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 3: РАЗБОР СДХ -->
+    <section id="tab-sdh" style="display:none;">
+      <div class="card">
+        <h3 class="card-title">🔍 Пошаговый алгоритм разбора СДХ</h3>
+        <div class="phase-block"><strong>1. Идентификация симптома и ткани:</strong> Определите точную ткань органа и её зародышевый листок (энтодерма, палеомезодерма, неомезодерма, эктодерма).</div>
+        <div class="phase-block"><strong>2. Определение фазы СБП:</strong><br>• <em>КА-фаза (симпатикотония):</em> холодные руки, бессонница, навязчивые мысли, рост ткани (древний мозг) или изъязвление/некроз (новый мозг).<br>• <em>ПК-фаза (ваготония):</em> температура, отёк, боль, воспаление, восстановление ткани с участием микроорганизмов.</div>
+        <div class="phase-block"><strong>3. Биологическая латеральность:</strong> Тест хлопком в ладоши (ведущая рука). Определяет сторону «мать/ребёнок» или «партнёр» для мезодермы и эктодермы.</div>
+        <div class="phase-block"><strong>4. Поиск момента СДХ и треков:</strong> Найдите драматичное, неожиданное и изолированно пережитое событие перед началом симптомов, а также сопутствующие треки (запахи, слова, люди, обстановка).</div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 4: ЗАМЕТКИ -->
+    <section id="tab-notes" style="display:none;">
+      <div class="card">
+        <h3 class="card-title">📝 Личные наблюдения и разборы</h3>
+        <p class="meta-line">Заметки сохраняются в памяти устройства и экспортируются в резервную копию.</p>
+        <textarea id="userNotes" class="note-area" placeholder="Запишите наблюдение по клиенту, треки или дату СДХ..."></textarea>
+        <button type="button" class="btn-block btn-primary" id="saveNotesBtn">💾 Сохранить заметки</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- НИЖНЯЯ НАВИГАЦИЯ -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-item active" data-tab="directory"><span class="n
+[17.12.2026 00:52] Эд: av-icon">📚</span><span>Справочник</span></button>
+    <button type="button" class="nav-item" data-tab="constellations"><span class="nav-icon">⚡</span><span>Констелл.</span></button>
+    <button type="button" class="nav-item" data-tab="sdh"><span class="nav-icon">🧭</span><span>Разбор СДХ</span></button>
+    <button type="button" class="nav-item" data-tab="notes"><span class="nav-icon">📝</span><span>Заметки</span></button>
+  </nav>
+
+  <!-- МОДАЛЬНОЕ ОКНО: ЗАГРУЗКА ОБНОВЛЕНИЙ И РЕЗЕРВНОЕ КОПИРОВАНИЕ -->
+  <div id="syncModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>📥 Обновление и база данных</h3>
+        <button type="button" class="icon-btn" id="closeSyncBtn" style="width:36px;height:36px;font-size:16px;">✕</button>
+      </div>
+
+      <!-- 1. ЗАГРУЗКА ФАЙЛА С ТЕЛЕФОНА -->
+      <div class="section-group">
+        <span class="label-small">1. Загрузить JSON-файл обновления с устройства:</span>
+        <input type="file" id="jsonFileInput" accept=".json,application/json,text/plain" style="display:none;" />
+        <button type="button" class="btn-block btn-primary" id="triggerFileBtn">📂 Выбрать JSON-файл</button>
+      </div>
+
+      <!-- 2. ОБНОВЛЕНИЕ ПО HTTPS-ССЫЛКЕ -->
+      <div class="section-group">
+        <span class="label-small">2. Обновить базу по прямой ссылке (GitHub Raw / HTTPS):</span>
+        <input type="url" id="remoteUrlInput" class="search-box" style="margin-bottom:6px;" placeholder="https://raw.githubusercontent.com/edbit266/gnm/main/update.json" />
+        <button type="button" class="btn-block btn-secondary" id="fetchUrlBtn">🌐 Загрузить по ссылке</button>
+      </div>
+
+      <!-- 3. ЭКСПОРТ -->
+      <div class="section-group">
+        <span class="label-small">3. Резервная копия текущей базы и заметок:</span>
+        <button type="button" class="btn-block btn-secondary" id="exportJsonBtn">⬇️ Скачать резервный JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // БАЗОВЫЙ НАБОР ПРОГРАММ (расширяется через JSON-пакеты)
+    const DEFAULT_PROGRAMS = [
+      {
+        id: "endo-alveoli",
+        system: "Дыхательная",
+        organ: "Альвеолы лёгких",
+        layer: "endo",
+        layerName: "Энтодерма (Ствол мозга)",
+        conflict: "Конфликт смертельного страха (за себя или близкого)",
+        ca: "Рост аденокарциномы (узелки в лёгких) для увеличения поглощения кислорода.",
+        pcl: "Туберкулёзный распад (казеозный некроз) с ночной потливостью, кашлем с мокротой; образование каверн."
+      },
+      {
+        id: "paleo-dermis",
+        system: "Кожа и покровы",
+        organ: "Дерма (собственно кожа)",
+        layer: "paleo",
+        layerName: "Палеомезодерма (Мозжечок)",
+        conflict: "Конфликт атаки на целостность, обезображивания или загрязнения",
+        ca: "Утолщение дермы, рост меланомы для защиты от физического или словесного удара.",
+        pcl: "Воспаление, нагноение (акне, фурункулы, опоясывающий лишай) с участием грибков и микобактерий."
+      },
+      {
+        id: "neo-bones",
+        system: "Опорно-двигательная",
+        organ: "Кости и надкостница",
+        layer: "neo",
+        layerName: "Неомезодерма (Паренхима БП)",
+        conflict: "Тяжёлый конфликт самообесценивания (несостоятельности)",
+        ca: "Остеолиз (декальцинация, «дыры» в кости), анемия без боли.",
+        pcl: "Сильные боли от растяжения надкостницы, отёк, рекальцинация (костная мозоль, саркома при рецидивах)."
+      },
+      {
+        id: "ecto-epidermis",
+        system: "Кожа и покровы",
+        organ: "Эпидермис",
+        layer: "ecto",
+        layerName: "Эктодерма (Кора БП)",
+        conflict: "Конфликт разделения (потеря или нежелательный физический контакт)",
+        ca: "Изъязвление эпидермиса, сухость, шелушение, снижение чувствительности, ухудшение кратковременной памяти.",
+        pcl: "Покраснение, отёк, зуд, боль (дерматит, экзема, псориаз при треках)."
+      },
+      {
+        id: "endo-renal-tubules",
+        system: "Мочеполовая",
+        organ: "Собирательные трубочки почек (СТП)",
+[17.12.2026 00:52] Эд: layer: "endo",
+        layerName: "Энтодерма (Ствол мозга)",
+        conflict: "Конфликт беженца / одиночества / борьбы за существование («как рыба без воды»)",
+        ca: "Задержка воды в организме, олигурия, уплотнение ткани почки. Усиливает любые отёки в других ПК-фазах (Синдром).",
+        pcl: "Активное выведение жидкости (полиурия), ночной пот, распад уплотнений."
+      }
+    ];
+
+    const DEFAULT_CONSTELLATIONS = [
+      {
+        title: "Констелляция ствола мозга (Оба СТП)",
+        desc: "Дезориентация во времени и пространстве, ступор, растерянность при двойном конфликте беженца."
+      },
+      {
+        title: "Постмортальная констелляция (Кора БП)",
+        desc: "Навязчивые мысли о смерти, суицидальные размышления или планирование похорон."
+      },
+      {
+        title: "Агрессивная био-констелляция",
+        desc: "Конфликт территориальной злости + конфликт идентичности: вспышки ярости, склонность к дракам."
+      }
+    ];
+
+    const SYSTEMS = ["Все", "Дыхательная", "Пищеварительная", "Сердечно-сосудистая", "Опорно-двигательная", "Кожа и покровы", "Мочеполовая", "Нервная", "Эндокринная", "Органы чувств"];
+
+    // СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+    let programs = JSON.parse(localStorage.getItem("gnm_programs_v2")) || DEFAULT_PROGRAMS;
+    let constellations = JSON.parse(localStorage.getItem("gnm_constellations_v2")) || DEFAULT_CONSTELLATIONS;
+    let activeSystem = "Все";
+
+    // УВЕДОМЛЕНИЯ
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.background = isError ? "#ef4444" : "#10b981";
+      el.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 3200);
+    }
+
+    // УПРАВЛЕНИЕ ТЕМОЙ (СВЕТЛАЯ / ТЁМНАЯ)
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("gnm_theme", theme);
+      document.getElementById("themeToggleBtn").textContent = theme === "dark" ? "☀️" : "🌙";
+    }
+
+    const savedTheme = localStorage.getItem("gnm_theme") || "dark";
+    applyTheme(savedTheme);
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    // ОТКРЫТИЕ / ЗАКРЫТИЕ МОДАЛЬНОГО ОКНА ОБНОВЛЕНИЙ (ВЕРХНИЙ ПРАВЫЙ УГОЛ)
+    const syncModal = document.getElementById("syncModal");
+    document.getElementById("openSyncBtn").addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      syncModal.classList.add("open");
+    });
+
+    document.getElementById("closeSyncBtn").addEventListener("click", () => {
+      syncModal.classList.remove("open");
+    });
+
+    syncModal.addEventListener("click", (e) => {
+      if (e.target === syncModal) syncModal.classList.remove("open");
+    });
+
+    // СЛИЯНИЕ НОВЫХ ДАННЫХ ИЗ JSON
+    function mergeJsonData(parsed) {
+      let addedCount = 0;
+      const incomingPrograms = Array.isArray(parsed) ? parsed : (parsed.programs || []);
+      const incomingConst = parsed.constellations || [];
+
+      incomingPrograms.forEach(item => {
+        if (!item.organ) return;
+        const idx = programs.findIndex(p => (item.id && p.id === item.id) || p.organ.toLowerCase() === item.organ.toLowerCase());
+        if (idx >= 0) {
+          programs[idx] = { ...programs[idx], ...item };
+        } else {
+          programs.push({
+            id: item.id || "prog-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+            system: item.system || "Общая",
+            organ: item.organ,
+            layer: item.layer || "endo",
+            layerName: item.layerName || "Уточняется",
+            conflict: item.conflict || "",
+            ca: item.ca || "",
+            pcl: item.pcl || ""
+          });
+          addedCount++;
+        }
+      });
+
+      incomingConst.forEach(c => {
+        if (c.title && !constellations.some(ex => ex.title === c.title)) {
+          constellatio
+[17.12.2026 00:52] Эд: ns.push(c);
+        }
+      });
+
+      if (parsed.notes && typeof parsed.notes === "string") {
+        const noteEl = document.getElementById("userNotes");
+        noteEl.value = noteEl.value ? noteEl.value + "\n\n" + parsed.notes : parsed.notes;
+        localStorage.setItem("gnm_notes_v2", noteEl.value);
+      }
+
+      localStorage.setItem("gnm_programs_v2", JSON.stringify(programs));
+      localStorage.setItem("gnm_constellations_v2", JSON.stringify(constellations));
+      renderAll();
+      syncModal.classList.remove("open");
+      showToast(Готово! Добавлено программ: ${addedCount} (всего: ${programs.length}));
+    }
+
+    // 1. ЗАГРУЗКА JSON-ФАЙЛА С УСТРОЙСТВА
+    const fileInput = document.getElementById("jsonFileInput");
+    document.getElementById("triggerFileBtn").addEventListener("click", () => {
+      fileInput.value = "";
+      fileInput.click();
+    });
+
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          mergeJsonData(parsed);
+        } catch (err) {
+          showToast("Ошибка: файл не является корректным JSON", true);
+        }
+      };
+      reader.readAsText(file, "UTF-8");
+    });
+
+    // 2. ЗАГРУЗКА ПО HTTPS-ССЫЛКЕ
+    const savedUrl = localStorage.getItem("gnm_sync_url") || "";
+    document.getElementById("remoteUrlInput").value = savedUrl;
+
+    document.getElementById("fetchUrlBtn").addEventListener("click", async () => {
+      const rawUrl = document.getElementById("remoteUrlInput").value.trim();
+      if (!rawUrl.startsWith("https://")) {
+        showToast("Введите корректную https:// ссылку", true);
+        return;
+      }
+      localStorage.setItem("gnm_sync_url", rawUrl);
+      try {
+        const sep = rawUrl.includes("?") ? "&" : "?";
+        const res = await fetch(rawUrl + sep + "t=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        mergeJsonData(data);
+      } catch (err) {
+        showToast("Не удалось загрузить по ссылке: " + err.message, true);
+      }
+    });
+
+    // 3. ЭКСПОРТ РЕЗЕРВНОЙ КОПИИ
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        programs,
+        constellations,
+        notes: document.getElementById("userNotes").value
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = gnm-life-backup-${new Date().toISOString().slice(0, 10)}.json;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("Резервная копия JSON сохранена");
+    });
+
+    // ОТРИСОВКА ИНТЕРФЕЙСА
+    function renderChips() {
+      const container = document.getElementById("systemChips");
+      container.innerHTML = SYSTEMS.map(sys => 
+        <div class="chip ${sys === activeSystem ? "active" : ""}" data-sys="${sys}">${sys}</div>
+      ).join("");
+
+      container.querySelectorAll(".chip").forEach(el => {
+        el.addEventListener("click", () => {
+          activeSystem = el.getAttribute("data-sys");
+          renderChips();
+          renderCards();
+        });
+      });
+    }
+
+    function renderCards() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = programs.filter(p => {
+        const matchSys = activeSystem === "Все" || p.system === activeSystem;
+        const text = ${p.organ} ${p.system} ${p.conflict} ${p.ca} ${p.pcl}.toLowerCase();
+        return matchSys && (!query || text.includes(query));
+      });
+
+      document.getElementById("dbCounter").textContent = Программ в базе: ${programs.length};
+      const list = document.getElementById("cardsList");
+
+      if (!filtered.length) {
+        list.innerHTML = `<d
+[17.12.2026 00:52] Эд: iv class="card"><p class="meta-line">По вашему запросу программ не найдено.</p></div>;
         return;
       }
 
