@@ -73,7 +73,7 @@ class MainActivity : AppCompatActivity() {
                     putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("application/json", "text/plain", "*/*"))
                 }
                 return try {
-                    fileChooserLauncher.launch(Intent.createChooser(intent, "Выберите файл JSON"))
+                    fileChooserLauncher.launch(Intent.createChooser(intent, "Выберите файл (JSON или картинку)"))
                     true
                 } catch (e: Exception) {
                     this@MainActivity.filePathCallback = null
