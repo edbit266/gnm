@@ -1,67 +1,79 @@
-  
 <!DOCTYPE html>
 <html lang="ru" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>ГНМ life</title>
+  <title>ГНМ life — Справочник 5 Биологических Законов</title>
   <style>
     :root {
-      --bg: #f4f5f7;
+      --bg: #f4f6f9;
       --surface: #ffffff;
-      --surface-alt: #eef0f3;
-      --text: #111827;
-      --text-muted: #5b6472;
-      --border: #d8dce3;
-      --accent: #111827;
-      --accent-text: #ffffff;
-      --badge-bg: #e5e7eb;
-      --badge-text: #1f2937;
-      --danger: #b91c1c;
-      --ok: #15803d;
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --surface-alt: #eef2f6;
+      --text: #1a202c;
+      --text-muted: #5a6577;
+      --border: #dce2ec;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --endo: #eab308;
+      --endo-bg: rgba(234, 179, 8, 0.14);
+      --meso-old: #f97316;
+      --meso-old-bg: rgba(249, 115, 22, 0.14);
+      --meso-new: #ef4444;
+      --meso-new-bg: rgba(239, 68, 68, 0.14);
+      --ecto: #3b82f6;
+      --ecto-bg: rgba(59, 130, 246, 0.14);
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      --safe-top: env(safe-area-inset-top, 12px);
+      --safe-bottom: env(safe-area-inset-bottom, 12px);
     }
 
     [data-theme="dark"] {
-      --bg: #0f1115;
-      --surface: #181b21;
-      --surface-alt: #22262e;
-      --text: #f3f4f6;
-      --text-muted: #9ca3af;
-      --border: #2e3440;
-      --accent: #f3f4f6;
-      --accent-text: #111827;
-      --badge-bg: #2a2f3a;
-      --badge-text: #e5e7eb;
-      --danger: #f87171;
-      --ok: #4ade80;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #273549;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --endo: #facc15;
+      --endo-bg: rgba(250, 204, 21, 0.16);
+      --meso-old: #fb923c;
+      --meso-old-bg: rgba(251, 146, 60, 0.16);
+      --meso-new: #f87171;
+      --meso-new-bg: rgba(248, 113, 113, 0.16);
+      --ecto: #60a5fa;
+      --ecto-bg: rgba(96, 165, 250, 0.16);
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
       padding-bottom: calc(74px + var(--safe-bottom));
-      line-height: 1.45;
-      transition: background 0.2s, color 0.2s;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* Шапка с safe-area для Android */
-    header {
+    /* Шапка с безопасным отступом для Android WebView */
+    .app-header {
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 1000;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: calc(10px + var(--safe-top)) 12px 10px 14px;
+      padding: calc(var(--safe-top) + 10px) 14px 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      box-shadow: var(--shadow);
     }
 
     .brand {
@@ -69,32 +81,38 @@
       flex-direction: column;
       min-width: 0;
     }
-    .brand h1 {
-      margin: 0;
+
+    .brand-title {
       font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.2px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-    .brand span {
-      font-size: 11px;
-      color: var(--text-muted);
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-shrink: 0;
+      position: relative;
+      z-index: 1010;
     }
 
+    /* Крупные кликабельные кнопки 44x44px для пальца */
     .icon-btn {
       width: 44px;
       height: 44px;
-      min-width: 44px;
-      min-height: 44px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
@@ -102,74 +120,91 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
       cursor: pointer;
+      font-size: 19px;
       touch-action: manipulation;
-    }
-    .icon-btn:active {
-      opacity: 0.7;
-      transform: scale(0.96);
+      user-select: none;
+      position: relative;
     }
 
-    main {
-      padding: 12px;
+    .icon-btn:active {
+      transform: scale(0.95);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .container {
       max-width: 820px;
       margin: 0 auto;
+      padding: 12px 14px;
     }
 
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+    .tab-panel {
+      display: none;
+    }
 
-    /* Поля и фильтры */
-    .search-box, select, textarea, input[type="text"], input[type="url"] {
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Поиск и фильтры */
+    .search-box {
       width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       font-size: 15px;
-      font-family: inherit;
+      margin-bottom: 10px;
       outline: none;
     }
-    .search-box:focus, select:focus, textarea:focus, input:focus {
-      border-color: var(--accent);
+
+    .search-box:focus {
+      border-color: var(--primary);
     }
 
     .filter-row {
       display: flex;
-      gap: 8px;
-      margin-top: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
     }
-    .filter-row select { flex: 1; min-width: 140px; }
 
-    .btn {
-      padding: 11px 14px;
+    .filter-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      padding: 7px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .select-system {
+      width: 100%;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--accent);
-      color: var(--accent-text);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      touch-action: manipulation;
-    }
-    .btn.secondary {
-      background: var(--surface-alt);
+      background: var(--surface);
       color: var(--text);
-    }
-    .btn.full { width: 100%; }
-    .btn.small { padding: 7px 11px; font-size: 13px; }
-    .btn.danger {
-      background: transparent;
-      color: var(--danger);
-      border-color: var(--danger);
+      font-size: 14px;
+      margin-bottom: 12px;
     }
 
     /* Карточки */
@@ -178,829 +213,435 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
     }
+
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
+
     .card-title {
       font-size: 16px;
       font-weight: 700;
       margin: 0;
     }
+
     .badge {
+      padding: 4px 9px;
+      border-radius: 8px;
       font-size: 11px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--badge-bg);
-      color: var(--badge-text);
+      font-weight: 700;
       white-space: nowrap;
     }
-    .meta {
+
+    .badge-endo { background: var(--endo-bg); color: var(--endo); border: 1px solid var(--endo); }
+    .badge-meso-old { background: var(--meso-old-bg); color: var(--meso-old); border: 1px solid var(--meso-old); }
+    .badge-meso-new { background: var(--meso-new-bg); color: var(--meso-new); border: 1px solid var(--meso-new); }
+    .badge-ecto { background: var(--ecto-bg); color: var(--ecto); border: 1px solid var(--ecto); }
+
+    .meta-line {
       font-size: 12px;
       color: var(--text-muted);
       margin-bottom: 8px;
     }
-    .field {
-      margin-top: 6px;
+
+    .field-block {
       font-size: 14px;
+      line-height: 1.45;
+      margin-bottom: 6px;
     }
-    .field strong { font-weight: 600; }
+
+    .field-label {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .phase-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .phase-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .phase-box {
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .phase-box strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    /* Кнопки и формы */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: 11px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text-muted);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+    }
 
     /* Нижняя навигация */
-    nav.bottom-nav {
+    .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      z-index: 90;
+      z-index: 900;
       background: var(--surface);
       border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding-bottom: var(--safe-bottom);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 4px calc(6px + var(--safe-bottom)) 4px;
     }
-    .nav-btn {
+
+    .nav-item {
+      flex: 1;
       border: none;
       background: transparent;
       color: var(--text-muted);
-      padding: 10px 4px;
-      font-size: 11px;
-      font-weight: 600;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
       cursor: pointer;
+      padding: 4px 2px;
     }
-    .nav-btn .ico { font-size: 18px; }
-    .nav-btn.active { color: var(--text); }
 
-    /* Модальное окно */
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .nav-icon {
+      font-size: 19px;
+    }
+
+    /* Модальное окно загрузки файлов и обновлений */
     .modal-backdrop {
+      display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      z-index: 200;
-      display: none;
+      z-index: 2000;
+      background: rgba(0, 0, 0, 0.6);
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%;
-      max-width: 460px;
-      max-height: 90vh;
-      overflow-y: auto;
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
-    .modal-head {
+
+    .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
-    .modal-head h2 { margin: 0; font-size: 17px; }
-    .stack { display: flex; flex-direction: column; gap: 10px; }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .file-drop-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 2px dashed var(--primary);
+      border-radius: 12px;
+      padding: 18px 12px;
+      background: var(--surface-alt);
+      color: var(--text);
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 12px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
     .status-msg {
       font-size: 13px;
       padding: 8px 10px;
       border-radius: 8px;
-      background: var(--surface-alt);
+      margin-top: 8px;
       display: none;
     }
-    .status-msg.show { display: block; }
-    .status-msg.ok { color: var(--ok); }
-    .status-msg.err { color: var(--danger); }
 
-    .step-item {
-      border-left: 3px solid var(--accent);
-      padding-left: 10px;
-      margin-bottom: 12px;
+    .status-msg.show {
+      display: block;
+      background: var(--surface-alt);
+      border-left: 3px solid var(--primary);
     }
-    .step-item h3 { margin: 0 0 4px 0; font-size: 15px; }
-    .step-item p { margin: 0; font-size: 13px; color: var(--text-muted); }
-    .count-info { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
-    hr.sep { border: none; border-top: 1px solid var(--border); margin: 10px 0; }
   </style>
 </head>
 <body>
 
-  <header>
+  <!-- Верхняя панель -->
+  <header class="app-header">
     <div class="brand">
-      <h1>ГНМ life</h1>
-      <span id="dbVersion">Справочник 5 БЗП</span>
+      <div class="brand-title">🧬 ГНМ life</div>
+      <div class="brand-sub" id="dbCounter">Справочник 5 Биологических Законов</div>
     </div>
     <div class="header-actions">
-      <button type="button" class="icon-btn" id="themeToggleBtn" title="Светлая / тёмная тема" aria-label="Светлая / тёмная тема">🌙</button>
-      <button type="button" class="icon-btn" id="updateBtn" title="Загрузить обновление" aria-label="Загрузить обновление">🔄</button>
+      <button type="button" class="icon-btn" id="themeToggleBtn" title="Сменить тему" aria-label="Сменить светлую или тёмную тему">🌙</button>
+      <button type="button" class="icon-btn" id="openUploadBtn" title="Загрузка файлов и обновлений" aria-label="Загрузка файлов и обновлений">📂</button>
     </div>
   </header>
 
-  <main>
+  <main class="container">
+
     <!-- ВКЛАДКА 1: СПРАВОЧНИК -->
-    <section id="tab-dir" class="tab-panel active">
-      <input type="text" id="searchInput" class="search-box" placeholder="Поиск по органу, симптому, конфликту..." />
-      <div class="filter-row">
-        <select id="systemFilter">
-          <option value="all">Все системы</option>
-        </select>
-        <select id="layerFilter">
-          <option value="all">Все листки</option>
-          <option value="Энтодерма">Энтодерма</option>
-          <option value="Старая мезодерма">Старая мезодерма</option>
-          <option value="Новая мезодерма">Новая мезодерма</option>
-          <option value="Эктодерма">Эктодерма</option>
-        </select>
+    <section id="tab-directory" class="tab-panel active">
+      <input type="search" id="searchInput" class="search-box" placeholder="Поиск по органу, симптому или конфликту..." />
+
+      <div class="filter-row" id="layerFilters">
+        <button class="chip active" data-layer="all">Все листки</button>
+        <button class="chip" data-layer="endo">🟡 Энтодерма</button>
+        <button class="chip" data-layer="meso-old">🟠 Старая мезодерма</button>
+        <button class="chip" data-layer="meso-new">🔴 Новая мезодерма</button>
+        <button class="chip" data-layer="ecto">🔵 Эктодерма</button>
       </div>
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <span class="count-info" id="countInfo">Загрузка...</span>
-        <button type="button" class="btn small secondary" id="openAddBtn">+ Добавить запись</button>
+
+      <select id="systemFilter" class="select-system">
+        <option value="all">Все системы органов (9 систем)</option>
+        <option value="Пищеварительная система">Пищеварительная система</option>
+        <option value="Дыхательная система">Дыхательная система</option>
+        <option value="Опорно-двигательный аппарат">Опорно-двигательный аппарат</option>
+        <option value="Кожа и придатки">Кожа и придатки</option>
+        <option value="Мочеполовая система">Мочеполовая система</option>
+        <option value="Сердечно-сосудистая система">Сердечно-сосудистая система</option>
+        <option value="Нервная система и органы чувств">Нервная система и органы чувств</option>
+        <option value="Эндокринная система">Эндокринная система</option>
+        <option value="Защитные оболочки и железы">Защитные оболочки и железы</option>
+      </select>
+
+      <div style="margin-bottom: 12px;">
+        <button type="button" class="btn btn-secondary" id="toggleAddFormBtn">+ Добавить свою запись в справочник</button>
       </div>
-      <div id="dirList"></div>
+
+      <!-- Форма ручного добавления записи -->
+      <div class="card" id="addEntryForm" style="display: none;">
+        <h3 class="card-title" style="margin-bottom: 10px;">Новая биологическая программа</h3>
+        <div class="form-group">
+          <label>Орган / Ткань</label>
+          <input type="text" id="newOrgan" class="form-control" placeholder="Например: Слизистая бронхов" />
+        </div>
+        <div class="form-group">
+          <label>Система органов</label>
+          <select id="newSystem" class="form-control">
+            <option value="Пищеварительная система">Пищеварительная система</option>
+            <option value="Дыхательная система">Дыхательная система</option>
+            <option value="Опорно-двигательный аппарат">Опорно-двигательный аппарат</option>
+            <option value="Кожа и придатки">Кожа и придатки</option>
+            <option value="Мочеполовая система">Мочеполовая система</option>
+            <option value="Сердечно-сосудистая система">Сердечно-сосудистая система</option>
+            <option value="Нервная система и органы чувств">Нервная система и органы чувств</option>
+            <option value="Эндокринная система">Эндокринная система</option>
+            <option value="Защитные оболочки и железы">Защитные оболочки и железы</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Зародышевый листок и отдел мозга</label>
+          <select id="newLayer" class="form-control">
+            <option value="endo">Энтодерма (Ствол мозга)</option>
+            <option value="meso-old">Старая мезодерма (Мозжечок)</option>
+            <option value="meso-new">Новая мезодерма (Паренхима больших полушарий)</option>
+            <option value="ecto">Эктодерма (Кора больших полушарий)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Биологический конфликт (СДХ)</label>
+          <input type="text" id="newConflict" class="form-control" placeholder="Суть шокового переживания..." />
+        </div>
+        <div class="form-group">
+          <label>Активная фаза конфликта (СА)</label>
+          <input type="text" id="newCa" class="form-control" placeholder="Пролиферация / изъязвление / изменение функции..." />
+        </div>
+        <div class="form-group">
+          <label>Фаза восстановления (PCL-A / Эпикриз / PCL-B)</label>
+          <input type="text" id="newPcl" class="form-control" placeholder="Отёк, воспаление, микробы, восстановление..." />
+        </div>
+        <button type="button" class="btn" id="saveNewEntryBtn">Сохранить в справочник</button>
+      </div>
+
+      <div id="directoryList"></div>
     </section>
 
     <!-- ВКЛАДКА 2: КОНСТЕЛЛЯЦИИ -->
-    <section id="tab-const" class="tab-panel">
+    <section id="tab-constellations" class="tab-panel">
       <div class="card">
-        <h2 class="card-title" style="margin-bottom:6px;">Шизофренические констелляции</h2>
-        <p class="meta" style="margin:0;">Возникают при одновременной активности минимум двух биологических конфликтов (СДХ) в противоположных полушариях головного мозга (ствол, мозжечок, паренхима или кора).</p>
+        <h3 class="card-title">Шизофренические констелляции (2-й и 5-й БЗП)</h3>
+        <p class="meta-line">Возникают при одновременной активности двух очагов Хамера (ОХ) в противоположных полушариях одного отдела мозга. Проявляются изменением поведения, восприятия или маниакально-депрессивными качелями.</p>
       </div>
-      <div id="constList"></div>
+      <div id="constellationsList"></div>
     </section>
 
     <!-- ВКЛАДКА 3: РАЗБОР СДХ -->
     <section id="tab-sdh" class="tab-panel">
       <div class="card">
-        <h2 class="card-title" style="margin-bottom:8px;">Пошаговый разбор СДХ</h2>
-        <div class="step-item">
-          <h3>1. Определите симптом и ткань</h3>
-          <p>Найдите орган в справочнике и уточните зародышевый листок (энтодерма, старая/новая мезодерма, эктодерма).</p>
+        <h3 class="card-title" style="margin-bottom: 10px;">Пошаговый разбор СДХ и фазы СБП</h3>
+
+        <div class="form-group">
+          <label>1. Ведущая рука (биологическая латеральность)</label>
+          <select id="sdhHand" class="form-control">
+            <option value="right">Правша (правая сторона тела — партнёр, левая — мать/ребёнок)</option>
+            <option value="left">Левша (левая сторона тела — партнёр, правая — мать/ребёнок)</option>
+          </select>
         </div>
-        <div class="step-item">
-          <h3>2. Установите фазу СБП</h3>
-          <p>Холодные руки, стресс, бессонница — активная фаза (АФ). Температура, отёк, слабость, боль — фаза восстановления (PCL-A / PCL-B).</p>
+
+        <div class="form-group">
+          <label>2. Ведущий симптом или орган</label>
+          <input type="text" id="sdhSymptom" class="form-control" placeholder="Например: боль в правом плече, цистит, кашель..." />
         </div>
-        <div class="step-item">
-          <h3>3. Найдите момент СДХ</h3>
-          <p>Вспомните событие, которое было драматичным, неожиданным и прожито изолированно прямо перед началом симптома или конфликтом.</p>
+
+        <div class="form-group">
+          <label>3. Текущее состояние (определение фазы СБП)</label>
+          <select id="sdhState" class="form-control">
+            <option value="ca">Холодные руки, навязчивые мысли, бессонница, потеря аппетита (СА-фаза)</option>
+            <option value="pcl">Тёплые/горячие руки, слабость, отёк, температура, боль (PCL-фаза восстановления)</option>
+            <option value="epicrisis">Резкий спазм, озноб, скачок давления, возврат симптома (Эпикриз)</option>
+            <option value="hanging">Затяжное течение / периодические рецидивы (Треки / Зависшее исцеление)</option>
+          </select>
         </div>
-        <div class="step-item">
-          <h3>4. Проверьте треки (рельсы)</h3>
-          <p>Что окружало в момент СДХ: запахи, звуки, слова, время года, конкретные люди или места?</p>
+
+        <div class="form-group">
+          <label>4. Что произошло перед появлением симптома (или перед его облегчением)?</label>
+          <textarea id="sdhEvent" rows="3" class="form-control" placeholder="Опишите неожиданное, драматичное, изолированно пережитое событие (СДХ) или момент, когда проблема разрешилась..."></textarea>
         </div>
-        <hr class="sep" />
-        <label style="font-size:13px; font-weight:600; display:block; margin-bottom:6px;">Быстрая запись разбора (сохранится в «Заметки»):</label>
-        <div class="stack">
-          <input type="text" id="sdhSymptom" placeholder="Симптом / орган" />
-          <input type="text" id="sdhEvent" placeholder="Событие СДХ (дата, что произошло)" />
-          <textarea id="sdhTracks" rows="3" placeholder="Возможные треки и фаза (АФ / PCL)..."></textarea>
-          <button type="button" class="btn full" id="saveSdhBtn">Сохранить разбор в заметки</button>
-        </div>
+
+        <button type="button" class="btn" id="analyzeSdhBtn">Сформировать разбор по 5 БЗП</button>
       </div>
+
+      <div id="sdhResult"></div>
     </section>
 
     <!-- ВКЛАДКА 4: ЗАМЕТКИ -->
     <section id="tab-notes" class="tab-panel">
-      <div class="card stack">
-        <h2 class="card-title" style="margin:0;">Личные заметки</h2>
-        <input type="text" id="noteTitle" placeholder="Заголовок заметки" />
-        <textarea id="noteBody" rows="3" placeholder="Текст наблюдения, разбора или напоминания..."></textarea>
-        <button type="button" class="btn full" id="addNoteBtn">Сохранить заметку</button>
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom: 10px;">Личные заметки и разборы случаев</h3>
+        <div class="form-group">
+          <input type="text" id="noteTitle" class="form-control" placeholder="Заголовок заметки или случая..." />
+        </div>
+        <div class="form-group">
+          <textarea id="noteBody" rows="4" class="form-control" placeholder="Запишите наблюдения, треки, даты СДХ и конфликтолиза..."></textarea>
+        </div>
+        <button type="button" class="btn" id="saveNoteBtn">Сохранить заметку</button>
       </div>
       <div id="notesList"></div>
     </section>
+
   </main>
 
+  <!-- Нижняя навигация -->
   <nav class="bottom-nav">
-    <button type="button" class="nav-btn active" data-tab="tab-dir"><span class="ico">📖</span><span>Справочник</span></button>
-    <button type="button" class="nav-btn" data-tab="tab-const"><span class="ico">🧠</span><span>Констелл.</span></button>
-    <button type="button" class="nav-btn" data-tab="tab-sdh"><span class="ico">⚡</span><span>СДХ</span></button>
-    <button type="button" class="nav-btn" data-tab="tab-notes"><span class="ico">📝</span><span>Заметки</span></button>
+    <button type="button" class="nav-item active" data-tab="tab-directory">
+      <span class="nav-icon">📚</span>
+      <span>Справочник</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="tab-constellations">
+      <span class="nav-icon">🧠</span>
+      <span>Констелл.</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="tab-sdh">
+      <span class="nav-icon">⚡</span>
+      <span>СДХ</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="tab-notes">
+      <span class="nav-icon">📝</span>
+      <span>Заметки</span>
+    </button>
   </nav>
 
-  <!-- МОДАЛЬНОЕ ОКНО: ОБНОВЛЕНИЕ И РЕЗЕРВНАЯ КОПИЯ -->
-  <div class="modal-backdrop" id="updateModal">
-    <div class="modal stack">
-      <div class="modal-head">
-        <h2>Загрузить обновление</h2>
-        <button type="button" class="icon-btn" id="closeUpdateModal" aria-label="Закрыть">✕</button>
+  <!-- Модальное окно загрузки файлов / синхронизации -->
+  <div class="modal-backdrop" id="uploadModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">📂 Загрузка файлов и база данных</h3>
+        <button type="button" class="icon-btn" id="closeUploadBtn" style="width:36px;height:36px;">✕</button>
       </div>
 
-      <div id="updateStatus" class="status-msg"></div>
+      <!-- 1. Загрузка JSON-файла с устройства -->
+      <label class="file-drop-label" for="jsonFileInput">
+        <span style="font-size: 26px;">📄</span>
+        <span>Выбрать JSON-файл с устройства</span>
+        <span style="font-size: 11px; color: var(--text-muted); font-weight: 400;">Поддерживаются пакеты справочника и резервные копии</span>
+      </label>
+      <input type="file" id="jsonFileInput" accept=".json,application/json,text/plain,*/*" style="display: none;" />
 
-      <div>
-        <strong style="font-size:14px;">1. Из JSON-файла с телефона</strong>
-        <p class="meta" style="margin:4px 0 8px 0;">Выберите файл обновления <code>.json</code> для загрузки новых программ или восстановления базы.</p>
-        <input type="file" id="jsonFileInput" accept=".json,application/json" style="display:none;" />
-        <button type="button" class="btn full" id="pickJsonBtn">📂 Выбрать JSON-файл</button>
-      </div>
-
-      <hr class="sep" />
-
-      <div class="stack">
-        <strong style="font-size:14px;">2. Обновить по https:// ссылке</strong>
-        <input type="url" id="updateUrlInput" placeholder="https://raw.githubusercontent.com/.../db.json" />
-        <button type="button" class="btn secondary full" id="fetchUrlBtn">🌐 Загрузить по ссылке</button>
-      </div>
-
-      <hr class="sep" />
-
-      <div class="stack">
-        <strong style="font-size:14px;">3. Резервная копия</strong>
-        <button type="button" class="btn secondary full" id="exportJsonBtn">💾 Скачать бэкап (база + заметки)</button>
-        <button type="button" class="btn danger full" id="resetDefaultBtn">Сбросить базу к встроенной</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- МОДАЛЬНОЕ ОКНО: ДОБАВИТЬ ЗАПИСЬ -->
-  <div class="modal-backdrop" id="addModal">
-    <div class="modal stack">
-      <div class="modal-head">
-        <h2>Новая запись</h2>
-        <button type="button" class="icon-btn" id="closeAddModal" aria-label="Закрыть">✕</button>
-      </div>
-      <input type="text" id="newOrgan" placeholder="Орган / ткань *" />
-      <input type="text" id="newSystem" placeholder="Система (например: Пищеварение)" />
-      <select id="newLayer">
-        <option value="Энтодерма">Энтодерма</option>
-        <option value="Старая мезодерма">Старая мезодерма</option>
-        <option value="Новая мезодерма">Новая мезодерма</option>
-        <option value="Эктодерма">Эктодерма</option>
-      </select>
-      <textarea id="newConflict" rows="2" placeholder="Биологический конфликт *"></textarea>
-      <textarea id="newAF" rows="2" placeholder="Активная фаза (АФ)"></textarea>
-      <textarea id="newPCL" rows="2" placeholder="Фаза восстановления (PCL)"></textarea>
-      <button type="button" class="btn full" id="saveNewEntryBtn">Добавить в справочник</button>
-    </div>
-  </div>
-
-  <script>
-    const STORAGE_KEY_DB = 'gnm_life_db_v2';
-    const STORAGE_KEY_NOTES = 'gnm_life_notes_v2';
-    const STORAGE_KEY_THEME = 'gnm_life_theme';
-    const STORAGE_KEY_URL = 'gnm_life_update_url';
-
-    const DEFAULT_PROGRAMS = [
-      {
-        organ: "Альвеолы лёгких",
-        system: "Дыхание",
-        layer: "Энтодерма",
-        conflict: "Конфликт страха смерти (за себя или за близкого).",
-        af: "Рост клеток (аденокарцинома), повышение способности усваивать кислород.",
-        pcl: "Распад опухоли с участием микобактерий, кашель, потливость ночью, слабость."
-      },
-      {
-        organ: "Бронхи (слизистая)",
-        system: "Дыхание",
-        layer: "Эктодерма",
-        conflict: "Конфликт страха за территорию / угрозы в пространстве.",
-        af: "Изъязвление слизистой для расширения просвета бронхов.",
-        pcl: "Отёк слизистой, кашель, бронхит, в эпикризе — спазм/приступ."
-      },
-      {
-        organ: "Гортань (слизистая)",
-        system: "Дыхание",
-        layer: "Эктодерма",
-        conflict: "Конфликт испуга / «потерял дар речи» (женский тип реакции).",
-        af: "Изъязвление, охриплость.",
-        pcl: "Отёк, ларингит, боль при разговоре."
-      },
-      {
-        organ: "Желудок (большая кривизна)",
-        system: "Пищеварение",
-        layer: "Энтодерма",
-        conflict: "Конфликт «неперевариваемого куска» (невозможность принять ситуацию).",
-        af: "Усиление секреции соляной кислоты, рост клеток.",
-        pcl: "Распад с грибками/бактериями, возможны язвы и дискомфорт."
-      },
-      {
-        organ: "Желудок (малая кривизна) и привратник",
-        system: "Пищеварение",
-        layer: "Эктодерма",
-        conflict: "Конфликт территориального гнева, неприятия границ.",
-        af: "Изъязвление слизистой, сильная чувствительность и боль.",
-        pcl: "Заживление, отёк, тошнота, в эпикризе — острая боль/рвота."
-      },
-      {
-        organ: "Печень (паренхима)",
-        system: "Пищеварение",
-        layer: "Энтодерма",
-        conflict: "Конфликт страха голода (запасов, денег, средств к существованию).",
-        af: "Рост клеток печени (солитарные или множественные очаги).",
-        pcl: "Казеозный распад с ночной потливостью, усталостью."
-      },
-      {
-        organ: "Желчные протоки",
-        system: "Пищеварение",
-        layer: "Эктодерма",
-        conflict: "Конфликт территориальной злости / несправедливости.",
-        af: "Изъязвление протоков, боли.",
-        pcl: "Отёк, возможный застой желчи, повышение показателей печени."
-      },
-      {
-        organ: "Тонкий кишечник",
-        system: "Пищеварение",
-        layer: "Энтодерма",
-        conflict: "Конфликт невозможности усвоить/переварить «кусок» (часто с оттенком страха голода).",
-        af: "Уплощённый рост клеток.",
-        pcl: "Воспаление, диарея, слабость, ночной пот."
-      },
-      {
-        organ: "Толстый кишечник",
-        system: "Пищеварение",
-        layer: "Энтодерма",
-        conflict: "Конфликт «грязного, отвратительного куска» (подлость, предательство).",
-        af: "Рост полипов/аденокарциномы для лучшего переваривания.",
-        pcl: "Воспаление, слизь/кровь в стуле, усталость."
-      },
-      {
-        organ: "Прямая кишка (слизистая)",
-        system: "Пищеварение",
-        layer: "Эктодерма",
-        conflict: "Конфликт идентичности: «не знаю, где моё место», «куда мне деться».",
-        af: "Изъязвление (безболезненное).",
-        pcl: "Отёк, зуд, боль, геморроидальная симптоматика."
-      },
-      {
-        organ: "Коронарные артерии",
-        system: "Сердце и сосуды",
-        layer: "Эктодерма",
-        conflict: "Конфликт потери территории (мужской тип).",
-        af: "Изъязвление стенок, расширение просвета, стенокардия.",
-        pcl: "Восстановление стенок с холестерином, в эпикризе — спазм/инфаркт."
-      },
-      {
-        organ: "Коронарные вены и шейка матки",
-        system: "Сердце и сосуды",
-        layer: "Эктодерма",
-        conflict: "Конфликт сексуальной фрустрации / «не быть желанной» (женский тип).",
-        af: "Изъязвление стенок.",
-        pcl: "Отёк, заживление, тахикардия в эпикризе."
-      },
-      {
-        organ: "Миокард (сердечная мышца)",
-        system: "Сердце и сосуды",
-        layer: "Новая мезодерма",
-        conflict: "Конфликт перегрузки: «я не справляюсь» (из-за кого-то или чего-то).",
-        af: "Ослабление, истончение мышечной ткани.",
-        pcl: "Усиление и уплотнение мышцы, одышка, в эпикризе — судорога."
-      },
-      {
-        organ: "Перикард",
-        system: "Сердце и сосуды",
-        layer: "Старая мезодерма",
-        conflict: "Конфликт «атаки на сердце» (страх за сердце, диагноз, удар).",
-        af: "Утолщение перикарда для защиты.",
-        pcl: "Воспаление, выпот жидкости (перикардит)."
-      },
-      {
-        organ: "Кости и суставы",
-        system: "Опорно-двигательная",
-        layer: "Новая мезодерма",
-        conflict: "Тяжёлый конфликт самообесценивания (в конкретной зоне тела).",
-        af: "Остеолиз (потеря костной ткани), безболезненно.",
-        pcl: "Отёк надкостницы, сильная боль, восстановление с укреплением (костная мозоль)."
-      },
-      {
-        organ: "Мышцы (поперечно-полосатые)",
-        system: "Опорно-двигательная",
-        layer: "Новая мезодерма",
-        conflict: "Умеренное самообесценивание: «я недостаточно сильный/ловкий/быстрый».",
-        af: "Ослабление мышечных волокон.",
-        pcl: "Отёк, боль, восстановление и увеличение силы мышцы."
-      },
-      {
-        organ: "Собирательные трубочки почек",
-        system: "Мочевыделительная",
-        layer: "Энтодерма",
-        conflict: "Конфликт беженца / экзистенциальный страх: «я один, меня бросили, рыба на суше».",
-        af: "Задержка воды в организме, отёки, рост веса.",
-        pcl: "Активное выведение жидкости, ночной пот, нормализация диуреза."
-      },
-      {
-        organ: "Почечные лоханки и мочевой пузырь",
-        system: "Мочевыделительная",
-        layer: "Эктодерма",
-        conflict: "Конфликт маркировки территории (невозможность обозначить границы).",
-        af: "Изъязвление слизистой.",
-        pcl: "Воспаление, жжение при мочеиспускании, цистит."
-      },
-      {
-        organ: "Кожа (дерма / кориум)",
-        system: "Кожа",
-        layer: "Старая мезодерма",
-        conflict: "Конфликт атаки на целостность, «обезображивания» или загрязнения.",
-        af: "Утолщение дермы, появление меланомы/уплотнений.",
-        pcl: "Воспаление, распад, возможное мокнутие."
-      },
-      {
-        organ: "Кожа (эпидермис)",
-        system: "Кожа",
-        layer: "Эктодерма",
-        conflict: "Конфликт разделения / утраты контакта (или нежелательного контакта).",
-        af: "Шелушение, сухость, снижение чувствительности, забывчивость.",
-        pcl: "Покраснение, зуд, отёк, сыпь (дерматит, экзема)."
-      },
-      {
-        organ: "Щитовидная железа (фолликулы)",
-        system: "Эндокринная",
-        layer: "Энтодерма",
-        conflict: "Конфликт «быть слишком медленным», не успеть схватить или избавиться от «куска».",
-        af: "Рост ткани, повышение выработки гормонов (гипертиреоз).",
-        pcl: "Распад ткани, снижение функции при хронических рецидивах."
-      },
-      {
-        organ: "Глаза (роговица / конъюнктива)",
-        system: "Органы чувств",
-        layer: "Эктодерма",
-        conflict: "Тяжёлый визуальный конфликт разделения («потерял из виду»).",
-        af: "Изъязвление, помутнение.",
-        pcl: "Покраснение, резь, отёк (конъюнктивит)."
-      },
-      {
-        organ: "Уши (среднее ухо)",
-        system: "Органы чувств",
-        layer: "Энтодерма",
-        conflict: "Конфликт «не смог услышать важное» (слуховой кусок).",
-        af: "Рост клеток для улучшения слышимости.",
-        pcl: "Воспаление, боль, гнойные выделения (отит)."
-      },
-      {
-        organ: "Молочные железы (железистая ткань)",
-        system: "Репродуктивная",
-        layer: "Старая мезодерма",
-        conflict: "Конфликт заботы, ссоры в гнезде (за ребёнка/партнёра).",
-        af: "Рост уплотнения для увеличения выработки молока.",
-        pcl: "Распад с болью, воспалением, ночной потливостью."
-      },
-      {
-        organ: "Молочные протоки",
-        system: "Репродуктивная",
-        layer: "Эктодерма",
-        conflict: "Конфликт разделения в гнезде («вырвали из груди»).",
-        af: "Изъязвление, стягивание.",
-        pcl: "Отёк, боль, покраснение, чувство распирания."
-      }
-    ];
-
-    const CONSTELLATIONS = [
-      {
-        title: "Констелляция ствола мозга (СТП)",
-        desc: "Два активных конфликта «куска» или беженца (например, собирательные трубочки почек). Даёт ощущение растерянности, заторможенности и дезориентации."
-      },
-      {
-        title: "Констелляция мозжечка",
-        desc: "Два активных конфликта «атаки» или «загрязнения». Проявляется как эмоциональная холодность, отстранённость («выгорание»)."
-      },
-      {
-        title: "Маниакально-депрессивная (территориальная)",
-        desc: "Два активных конфликта в височных долях коры (территория, злость, испуг, потеря). Чередование подъёма активности (мании) и упадка (депрессии) в зависимости от баланса масс."
-      },
-      {
-        title: "Аутистическая констелляция",
-        desc: "Активные конфликты страха (гортань/бронхи) и территориального гнева (желудок/желчные протоки). Человек уходит в свой внутренний мир, избегая контактов."
-      },
-      {
-        title: "Постмортальная констелляция",
-        desc: "Сочетание в коре, вызывающее постоянные мысли о смерти или уходе. Требует бережного снижения интенсивности обоих конфликтов."
-      },
-      {
-        title: "Констелляция новой мезодермы (мегаломания)",
-        desc: "Самообесценивание в обоих полушариях. Внешне может проявляться как завышенная самооценка или стремление доказать свою значимость."
-      }
-    ];
-
-    let programs = [];
-    let notes = [];
-
-    // --- ТЕМА ---
-    function applyTheme(theme) {
-      const t = theme === 'dark' ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-theme', t);
-      localStorage.setItem(STORAGE_KEY_THEME, t);
-      const btn = document.getElementById('themeToggleBtn');
-      if (btn) btn.textContent = t === 'dark' ? '☀️' : '🌙';
-    }
-
-    function initTheme() {
-      const saved = localStorage.getItem(STORAGE_KEY_THEME);
-      applyTheme(saved || 'light');
-    }
-
-    // --- ДАННЫЕ ---
-    function loadData() {
-      try {
-        const savedDb = JSON.parse(localStorage.getItem(STORAGE_KEY_DB));
-        programs = Array.isArray(savedDb) && savedDb.length ? savedDb : [...DEFAULT_PROGRAMS];
-      } catch (e) {
-        programs = [...DEFAULT_PROGRAMS];
-      }
-      try {
-        const savedNotes = JSON.parse(localStorage.getItem(STORAGE_KEY_NOTES));
-        notes = Array.isArray(savedNotes) ? savedNotes : [];
-      } catch (e) {
-        notes = [];
-      }
-      const savedUrl = localStorage.getItem(STORAGE_KEY_URL);
-      if (savedUrl) document.getElementById('updateUrlInput').value = savedUrl;
-    }
-
-    function saveDb() {
-      localStorage.setItem(STORAGE_KEY_DB, JSON.stringify(programs));
-    }
-
-    function saveNotes() {
-      localStorage.setItem(STORAGE_KEY_NOTES, JSON.stringify(notes));
-    }
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, s => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[s]));
-    }
-
-    // --- РЕНДЕР СПРАВОЧНИКА ---
-    function populateSystems() {
-      const select = document.getElementById('systemFilter');
-      const current = select.value;
-      const systems = [...new Set(programs.map(p => p.system).filter(Boolean))].sort();
-      select.innerHTML = '<option value="all">Все системы</option>' +
-        systems.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
-      if (systems.includes(current)) select.value = current;
-    }
-
-    function renderDir() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const sys = document.getElementById('systemFilter').value;
-      const layer = document.getElementById('layerFilter').value;
-
-      const filtered = programs.filter(p => {
-        if (sys !== 'all' && p.system !== sys) return false;
-        if (layer !== 'all' && p.layer !== layer) return false;
-        if (!q) return true;
-        return [p.organ, p.system, p.layer, p.conflict, p.af, p.pcl]
-          .join(' ').toLowerCase().includes(q);
-      });
-
-      document.getElementById('countInfo').textContent = `Найдено: ${filtered.length} из ${programs.length}`;
-      const list = document.getElementById('dirList');
-
-      if (!filtered.length) {
-        list.innerHTML = '<div class="card"><p class="meta" style="margin:0;">Ничего не найдено. Попробуйте изменить запрос или фильтры.</p></div>';
-        return;
-      }
-
-      list.innerHTML = filtered.map(p => `
-        <div class="card">
-          <div class="card-header">
-            <h3 class="card-title">${escapeHtml(p.organ)}</h3>
-            <span class="badge">${escapeHtml(p.layer || '—')}</span>
-          </div>
-          <div class="meta">${escapeHtml(p.system || 'Общее')}</div>
-          <div class="field"><strong>Конфликт:</strong> ${escapeHtml(p.conflict)}</div>
-          ${p.af ? `<div class="field"><strong>АФ:</strong> ${escapeHtml(p.af)}</div>` : ''}
-          ${p.pcl ? `<div class="field"><strong>PCL:</strong> ${escapeHtml(p.pcl)}</div>` : ''}
-        </div>
-      `).join('');
-    }
-
-    function renderConst() {
-      document.getElementById('constList').innerHTML = CONSTELLATIONS.map(c => `
-        <div class="card">
-          <h3 class="card-title" style="margin-bottom:6px;">${escapeHtml(c.title)}</h3>
-          <p class="field" style="margin:0;">${escapeHtml(c.desc)}</p>
-        </div>
-      `).join('');
-    }
-
-    function renderNotes() {
-      const box = document.getElementById('notesList');
-      if (!notes.length) {
-        box.innerHTML = '<div class="card"><p class="meta" style="margin:0;">Пока нет заметок. Добавьте первую запись выше или из вкладки «СДХ».</p></div>';
-        return;
-      }
-      box.innerHTML = notes.map((n, idx) => `
-        <div class="card">
-          <div class="card-header">
-            <h3 class="card-title">${escapeHtml(n.title || 'Без названия')}</h3>
-            <button type="button" class="btn small danger" onclick="deleteNote(${idx})">Удалить</button>
-          </div>
-          <div class="meta">${escapeHtml(n.date || '')}</div>
-          <div class="field" style="white-space:pre-wrap;">${escapeHtml(n.body)}</div>
-        </div>
-      `).join('');
-    }
-
-    window.deleteNote = function(idx) {
-      notes.splice(idx, 1);
-      saveNotes();
-      renderNotes();
-    };
-
-    // --- ОБНОВЛЕНИЕ JSON ---
-    function showStatus(msg, isError) {
-      const el = document.getElementById('updateStatus');
-      el.textContent = msg;
-      el.className = 'status-msg show ' + (isError ? 'err' : 'ok');
-    }
-
-    function applyImportedData(data) {
-      if (Array.isArray(data)) {
-        programs = data;
-        saveDb();
-      } else if (data && typeof data === 'object') {
-        if (Array.isArray(data.programs)) {
-          programs = data.programs;
-          saveDb();
-        }
-        if (Array.isArray(data.notes)) {
-          notes = data.notes;
-          saveNotes();
-        }
-      } else {
-        throw new Error('Неверный формат JSON. Ожидается массив программ или объект { programs, notes }.');
-      }
-      populateSystems();
-      renderDir();
-      renderNotes();
-      showStatus(`Обновлено! Программ в базе: ${programs.length}, заметок: ${notes.length}.`, false);
-    }
-
-    // --- СОБЫТИЯ ---
-    document.getElementById('themeToggleBtn').addEventListener('click', () => {
-      const cur = document.documentElement.getAttribute('data-theme');
-      applyTheme(cur === 'dark' ? 'light' : 'dark');
-    });
-
-    const updateModal = document.getElementById('updateModal');
-    document.getElementById('updateBtn').addEventListener('click', () => {
-      document.getElementById('updateStatus').className = 'status-msg';
-      updateModal.classList.add('open');
-    });
-    document.getElementById('closeUpdateModal').addEventListener('click', () => {
-      updateModal.classList.remove('open');
-    });
-    updateModal.addEventListener('click', e => {
-      if (e.target === updateModal) updateModal.classList.remove('open');
-    });
-
-    document.getElementById('pickJsonBtn').addEventListener('click', () => {
-      document.getElementById('jsonFileInput').click();
-    });
-
-    document.getElementById('jsonFileInput').addEventListener('change', e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          applyImportedData(parsed);
-        } catch (err) {
-          showStatus('Ошибка чтения JSON: ' + err.message, true);
-        }
-      };
-      reader.readAsText(file);
-      e.target.value = '';
-    });
-
-    document.getElementById('fetchUrlBtn').addEventListener('click', async () => {
-      const url = document.getElementById('updateUrlInput').value.trim();
-      if (!url || !url.startsWith('https://')) {
-        showStatus('Укажите корректную ссылку, начинающуюся с https://', true);
-        return;
-      }
-      localStorage.setItem(STORAGE_KEY_URL, url);
-      showStatus('Загрузка...', false);
-      try {
-        const res = await fetch(url, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        applyImportedData(data);
-      } catch (err) {
-        showStatus('Не удалось загрузить обновление: ' + err.message, true);
-      }
-    });
-
-    document.getElementById('exportJsonBtn').addEventListener('click', () => {
-      const payload = {
-        exportedAt: new Date().toISOString(),
-        programs,
-        notes
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `gnm-life-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(a.href);
-      showStatus('Резервная копия сформирована.', false);
-    });
-
-    document.getElementById('resetDefaultBtn').addEventListener('click', () => {
-      programs = [...DEFAULT_PROGRAMS];
-      saveDb();
-      populateSystems();
-      renderDir();
-      showStatus('База сброшена к встроенной.', false);
-    });
-
-    // Добавление записи вручную
-    const addModal = document.getElementById('addModal');
-    document.getElementById('openAddBtn').addEventListener('click', () => addModal.classList.add('open'));
-    document.getElementById('closeAddModal').addEventListener('click', () => addModal.classList.remove('open'));
-    addModal.addEventListener('click', e => {
-      if (e.target === addModal) addModal.classList.remove('open');
-    });
-
-    document.getElementById('saveNewEntryBtn').addEventListener('click', () => {
-      const organ = document.getElementById('newOrgan').value.trim();
-      const conflict = document.getElementById('newConflict').value.trim();
-      if (!organ || !conflict) return;
-      programs.unshift({
-        organ,
-        system: document.getElementById('newSystem').value.trim() || 'Другое',
-        layer: document.getElementById('newLayer').value,
-        conflict,
-        af: document.getElementById('newAF').value.trim(),
-        pcl: document.getElementById('newPCL').value.trim()
-      });
-      saveDb();
-      populateSystems();
-      renderDir();
-      document.getElementById('newOrgan').value = '';
-      document.getElementById('newSystem').value = '';
-      document.getElementById('newConflict').value = '';
-      document.getElementById('newAF').value = '';
-      document.getElementById('newPCL').value = '';
-      addModal.classList.remove('open');
-    });
-
-    // Навигация
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(btn.dataset.tab).classList.add('active');
-        window.scrollTo(0, 0);
-      });
-    });
-
-    // Фильтры
-    document.getElementById('searchInput').addEventListener('input', renderDir);
-    document.getElementById('systemFilter').addEventListener('change', renderDir);
-    document.getElementById('layerFilter').addEventListener('change', renderDir);
-
-    // Заметки и СДХ
-    document.getElementById('addNoteBtn').addEventListener('click', () => {
-      const title = document.getElementById('noteTitle').value.trim();
-      const body = document.getElementById('noteBody').value.trim();
-      if (!title && !body) return;
-      notes.unshift({ title: title || 'Заметка', body, date: new Date().toLocaleString('ru-RU') });
-      saveNotes();
-      renderNotes();
-      document.getElementById('noteTitle').value = '';
-      document.getElementById('noteBody').value = '';
-    });
-
-    document.getElementById('saveSdhBtn').addEventListener('click', () => {
-      const symptom = document.getElementById('sdhSymptom').value.trim();
-      const event = document.getElementById('sdhEvent').value.trim();
-      const tracks = document.getElementById('sdhTracks').value.trim();
-      if (!symptom && !event) return;
-      notes.unshift({
-        title: `СДХ: ${symptom || 'разбор'}`,
-        body: `Событие: ${event || '—'}\nТреки и фаза: ${tracks || '—'}`,
-        date: new Date().toLocaleString('ru-RU')
-      });
-      saveNotes();
-      renderNotes();
-      document.getElementById('sdhSymptom').value = '';
-      document.getElementById('sdhEvent').value = '';
-      document.getElementById('sdhTracks').value = '';
-      document.querySelector('[data-tab="tab-notes"]').click();
-    });
-
-    // Старт
-    initTheme();
-    loadData();
-    populateSystems();
-    renderDir();
-    renderConst();
-    renderNotes();
-  </script>
-</body>
-</html>
+      <!-- 2. Резервный способ: вставка JSON-текста (если WebView блокирует проводник) -->
+      <div class="form-group">
+        <label>Или 
