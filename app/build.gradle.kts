@@ -11,8 +11,8 @@ android {
         applicationId = "com.gnmlife.app"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 12
+        versionName = "1.11"
     }
 
     buildTypes {
@@ -38,4 +38,6 @@ dependencies {
     implementation("androidx.core:core-ktx:1.12.0")
     implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("androidx.activity:activity-ktx:1.8.2")
+    // Встроенная модель OCR: распознавание выполняется на устройстве, без отправки снимков в интернет.
+    implementation("com.google.mlkit:text-recognition:16.0.1")
 }
