@@ -167,9 +167,9 @@ class MainActivity : AppCompatActivity() {
         if (intent?.action != Intent.ACTION_SEND) return null
         val shared = intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString()?.trim()
         val subject = intent.getStringExtra(Intent.EXTRA_SUBJECT)?.trim().orEmpty()
-        return listOf(subject, shared).filter { it.isNotBlank() }.distinct().joinToString("\n")
+        
             .takeIf { it.isNotBlank() }
-    }
+    return listOfNotNull(subject, shared).filter { it.isNotBlank() }.distinct().joinToString("\n")
 
     private fun deliverSharedText() {
         val value = pendingSharedText ?: return
