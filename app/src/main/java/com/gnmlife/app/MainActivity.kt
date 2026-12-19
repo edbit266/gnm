@@ -170,7 +170,7 @@ class MainActivity : AppCompatActivity() {
         
             .takeIf { it.isNotBlank() }
     return listOfNotNull(subject, shared).filter { it.isNotBlank() }.distinct().joinToString("\n")
-
+    }
     private fun deliverSharedText() {
         val value = pendingSharedText ?: return
         if (!::webView.isInitialized) return
